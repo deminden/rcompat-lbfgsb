@@ -9,7 +9,7 @@ readme = "README.md"
 repository = "https://github.com/deminden/rcompat-lbfgsb"
 categories = ["algorithms", "science"]
 keywords = ["optimization", "lbfgsb", "r", "compatibility"]
-exclude = ["external/**", "data/**", "target/**", "**/__pycache__/**", "**/*.pyc", "Cargo.lock"]
+exclude = ["external/**", "data/**", "target/**", "**/__pycache__/**", "**/*.pyc", "Cargo.lock", "AGENTS.md"]
 
 [dependencies]
 

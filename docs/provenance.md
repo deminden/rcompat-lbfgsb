@@ -68,3 +68,17 @@ The library forbids unsafe Rust and has no runtime dependencies. Development
 uses `serde`, `serde_json` and `stats_alloc`; inspect Cargo metadata for licenses
 of the resolved dependency set. Review licenses when updating dependencies or
 reference material.
+
+## Rows
+
+| Path | Computes | Knowledge source | Evidence | Status |
+| --- | --- | --- | --- | --- |
+| `src/**/*.rs` | Bounded limited-memory minimization, callbacks and control | paper, own design, black-box | The mathematical sources and probe boundary above cover the public R behavior | clean |
+| `src/backend/native/line_search/**/*.rs` | Safeguarded line search and interpolation | paper, black-box | Moré and Thuente and the recorded line-search oracles | clean |
+| `examples/**/*.rs` | Optimizer entry points and independent demonstration objectives | paper, own design | Public controls and the independently derived negative-binomial callback above | clean |
+| `tests/**/*.rs` | Optimizer fixtures, properties and failure paths | own design, black-box | Fixture inventory and frozen replay inputs above | clean |
+| `benches/**/*.rs` | Runtime, allocation and callback measurements | own design | Measurement recipes and fingerprints in the performance guide | clean |
+| `scripts/**/*.R` | Reference input and output capture | public interface, black-box | Versioned R invocations described in the fixture inventory | clean |
+| `scripts/**/*.py` | Probe orchestration and artifact verification | own design, black-box | Capture recipes and hash checks described above | clean |
+| `scripts/**/*.c` | Public runtime probes | public interface, black-box | Probe boundary and public interfaces listed above | clean |
+| `LICENSE` | Package licence | licence text | MIT licence with the project copyright | clean |
