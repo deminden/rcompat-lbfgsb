@@ -4,7 +4,7 @@ Pure Rust, clean-room implementation of R's `stats::optim(method = "L-BFGS-B")` 
 Supports bounded optimization, supplied or numerical gradients, R-style controls,
 per-run arithmetic profiles and structured diagnostics.
 
-**0.3.0 · Rust 2024 · Rust 1.87+ · MIT**
+**0.3.1 · Rust 2024 · Rust 1.87+ · MIT**
 
 The library has no runtime dependencies and requires neither R nor BLAS.
 
@@ -12,7 +12,7 @@ The library has no runtime dependencies and requires neither R nor BLAS.
 
 ```toml
 [dependencies]
-rcompat-lbfgsb = "0.3.0"
+rcompat-lbfgsb = "0.3.1"
 ```
 
 ```rust

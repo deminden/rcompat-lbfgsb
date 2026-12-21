@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1
+
+- Remove a repository instruction file that the 0.3.0 package included.
+  The library and its numerical results are unchanged.
+- Check in CI that no assistant instruction file is tracked or packaged.
+
 ## 0.3.0
 
 - Use the compact limited-memory backend for every nonempty problem, with
