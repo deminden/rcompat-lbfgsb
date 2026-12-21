@@ -28,6 +28,10 @@ jobs:
         env:
           RUSTDOCFLAGS: -D warnings
         run: cargo doc --no-deps --all-features
+      - name: No tracked or packaged assistant instruction files
+        run: |
+          python3 scripts/check_instruction_files.py
+          python3 scripts/check_instruction_files.py --package
       - name: Package audit
         run: |
           package_files="$(mktemp)"
