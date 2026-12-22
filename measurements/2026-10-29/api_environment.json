@@ -103,7 +103,7 @@
     "measurements/2026-10-29/api_options_native_after.csv": "f4cd4f39f31b87a0e191dcb434f76a03f956a819782e9027e4b833966a22964a",
     "measurements/2026-10-29/api_options_native_before.csv": "9b66084dd16a47768a2722b03e0be2d2b9ad0fb48afe3d7a3d180fe141455ecc",
     "measurements/2026-10-29/Cargo.measured.toml": "439c9e55d88dd8cd34db24442246a08f1ef94e7a8f59ea978438f8217757018f",
-    "Cargo.toml": "439c9e55d88dd8cd34db24442246a08f1ef94e7a8f59ea978438f8217757018f",
+    "Cargo.toml": "1bbef96789e2da846b65dd67f202132c228ce28f89e20a8eb6a4f95861d5ec11",
     "benches/support/fingerprint.rs": "d3e948c9fc2e50d756191bdd6f8399bfd075ad04d09e056bf16ada9f5799aa50",
     "scripts/integrity.py": "7ed6ddbd79b9380fb70d83595d7df7e54f504086bf49fba801dcd03e5fd354e0",
     "benches/api_options/adapters.rs": "2ba4076be3b6ef40a325d305e2165e20737eed4eddacca7b0e059f44b3b87d1b",
@@ -120,7 +120,7 @@
     "source_sha256": "1e683d9e22fd2005b3baad390a0287c8f2ba97d27bee4459205f18e4883e1bcd"
   },
   "changes": "Skip unused history allocation for initial stationarity; scale owned supplied-gradient Vec in place. Update joint prototypes to use the same owned conversion; callback-buffer prototype still returns an owned backend vector.",
-  "current_package_version": "0.3.0",
+  "current_package_version": "0.3.1",
   "manifest_snapshot": "measurements/2026-10-29/Cargo.measured.toml",
   "replayed_package_version": "0.3.0",
   "replayed_configurations": {

@@ -31,7 +31,7 @@
   "later_gradient_reuse_samples": 5,
   "later_gradient_reuse_command": "LBFGSB_BENCH_SAMPLES=5 cargo bench --offline --bench allocation_growth",
   "edition": "2024",
-  "current_package_version": "0.3.0",
+  "current_package_version": "0.3.1",
   "production_before": {
     "src/backend/mod.rs": "37f2f1c006ee9ee65994943c8ed49ea0f53c4d6327fd41673a7e8ad2cd95dee7",
     "src/backend/native/compact/algebra.rs": "26945a1a707a6c909ac6903bfbd2410f52c4b365bc5687277cb0d320b841fb43",
