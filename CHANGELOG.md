@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.3
+
+- With `parscale`, a parameter at a bound is passed to the callbacks and returned as exactly that bound.
+  Rounding could put it just outside, where an objective may be undefined. R 4.6.2 does not correct
+  this, so such a value can differ from R's in the last digit. Other results are identical.
+  Thanks to @cheezeeerd (#2).
+
 ## 0.3.2
 
 - Allocate at most `maxit + 1` history pairs. A large `lmm` with a small `maxit` needs far less

@@ -4,7 +4,7 @@ Pure Rust, clean-room implementation of R's `stats::optim(method = "L-BFGS-B")` 
 Supports bounded optimization, supplied or numerical gradients, R-style controls,
 per-run arithmetic profiles and structured diagnostics.
 
-**0.3.2 · Rust 2024 · Rust 1.87+ · MIT**
+**0.3.3 · Rust 2024 · Rust 1.87+ · MIT**
 
 The library has no runtime dependencies and requires neither R nor BLAS.
 
@@ -12,7 +12,7 @@ The library has no runtime dependencies and requires neither R nor BLAS.
 
 ```toml
 [dependencies]
-rcompat-lbfgsb = "0.3.2"
+rcompat-lbfgsb = "0.3.3"
 ```
 
 ```rust
@@ -42,6 +42,8 @@ cargo run --example quadratic
 Callbacks and returned values use user units. Starts are projected into bounds;
 fixed coordinates require a supplied gradient. Evaluation counts follow R's
 optimizer bookkeeping and exclude extra finite-difference callback calls.
+With `parscale`, a parameter at a bound is exactly that bound. R can return the next
+floating-point number outside it, such as 7.000000000000001 for a bound of 7.
 
 Reference tests use R 4.6.2 and DESeq2 1.52.0. Callback math and floating-point
 rounding can change optimization paths across platforms; compatibility follows
