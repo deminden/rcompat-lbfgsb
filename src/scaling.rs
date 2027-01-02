@@ -5,11 +5,21 @@ use crate::error::{OptimError, checked_finite};
 pub(crate) struct Scaling {
     fnscale: f64,
     parscale: Vec<f64>,
+    user_bounds: Option<Bounds>,
 }
 
 impl Scaling {
     pub(crate) fn new(fnscale: f64, parscale: Vec<f64>) -> Self {
-        Self { fnscale, parscale }
+        Self {
+            fnscale,
+            parscale,
+            user_bounds: None,
+        }
+    }
+
+    pub(crate) fn with_user_bounds(mut self, bounds: Bounds) -> Self {
+        self.user_bounds = Some(bounds);
+        self
     }
 
     pub(crate) fn user_to_internal_par(&self, par: &[f64]) -> Result<Vec<f64>, OptimError> {
@@ -43,11 +53,16 @@ impl Scaling {
         target.clear();
         target.reserve(x.len());
         for (index, (&value, &scale)) in x.iter().zip(&self.parscale).enumerate() {
-            target.push(checked_finite(
-                value * scale,
-                "parameter unscaling",
-                Some(index),
-            )?);
+            let mut user = checked_finite(value * scale, "parameter unscaling", Some(index))?;
+            if let Some(bounds) = &self.user_bounds {
+                // An exact scaled endpoint can round outside the original box.
+                // Leave other trial points alone to preserve R's line search.
+                let endpoint = user.clamp(bounds.lower[index], bounds.upper[index]);
+                if user != endpoint && value == endpoint / scale {
+                    user = endpoint;
+                }
+            }
+            target.push(user);
         }
         Ok(())
     }

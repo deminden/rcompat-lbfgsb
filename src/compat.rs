@@ -136,7 +136,7 @@ where
     let mut problem = ScaledProblem::new(
         objective,
         gradient,
-        scaling,
+        scaling.with_user_bounds(bounds),
         scaled_bounds.clone(),
         control.ndeps.clone(),
         observer,

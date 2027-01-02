@@ -49,3 +49,54 @@ fn invalid_fnscale_is_reported() {
 
     assert!(error.to_string().contains("fnscale"));
 }
+
+#[test]
+fn unscaling_a_fixed_parameter_keeps_both_callbacks_and_the_result_in_bounds() {
+    // (7 / 0.3) * 0.3 rounds to the next float above 7.
+    let mut control = OptimControl::default_for_dimension(1);
+    control.parscale[0] = 0.3;
+    let mut objective_x = Vec::new();
+    let mut gradient_x = Vec::new();
+    let result = optim_lbfgsb_with_gradient(
+        vec![8.0],
+        Bounds::new(vec![7.0], vec![7.0]).unwrap(),
+        |x| {
+            objective_x.push(x[0]);
+            -x[0]
+        },
+        |x| {
+            gradient_x.push(x[0]);
+            vec![-1.0]
+        },
+        control,
+    )
+    .unwrap();
+
+    assert_eq!(objective_x, [7.0]);
+    assert_eq!(gradient_x, [7.0]);
+    assert_eq!(result.par, [7.0]);
+    assert_eq!(result.value, -7.0);
+}
+
+#[test]
+fn numerical_gradient_probes_stay_inside_the_original_bounds() {
+    let mut control = OptimControl::default_for_dimension(1);
+    control.parscale[0] = 0.3;
+    control.ndeps[0] = 100.0;
+    let bounds = Bounds::new(vec![-7.0], vec![7.0]).unwrap();
+    let mut probes = Vec::new();
+    let result = optim_lbfgsb(
+        vec![0.0],
+        bounds,
+        |x| {
+            probes.push(x[0]);
+            -(49.0 - x[0] * x[0]).sqrt()
+        },
+        control,
+    )
+    .unwrap();
+
+    assert_eq!(probes, [0.0, 7.0, -7.0]);
+    assert!(result.is_success());
+    assert_eq!(result.value, -7.0);
+}
